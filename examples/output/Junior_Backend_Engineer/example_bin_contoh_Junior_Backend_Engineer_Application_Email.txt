@@ -1,0 +1,8 @@
+Subject: Application for Junior Backend Engineer – example bin contoh
+
+Dear Hiring Manager,
+I am writing to apply for the Junior Backend Engineer position, and I have attached my CV and cover letter for your review.
+- Added automated pytest integration tests and GitHub Actions checks covering billing totals and database migrations.
+- Wrote 40+ unit and integration tests using pytest and GitHub Actions to catch schema regressions before pull request merges.
+I am based in Shah Alam, Selangor with Own Transport (Car, Licence D) and available for an interview at your convenience. Thank you for your time and consideration.
+Best regards, example bin contoh | +60 12-345 6789 | example.contoh@example.com

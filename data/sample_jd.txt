@@ -1,0 +1,18 @@
+Job Title: Junior Backend Engineer (Python)
+Location: Kuala Lumpur / Selangor (Hybrid)
+
+About the Role:
+We are looking for a fresh graduate or junior backend engineer to help build and maintain our internal logistics and billing services. You will work closely with senior engineers on API development, SQL database performance, and automated testing.
+
+Key Responsibilities:
+- Develop and maintain REST APIs using Python (FastAPI or Flask).
+- Write and optimize PostgreSQL queries for operational reporting and data pipelines.
+- Write unit and integration tests using pytest and support CI/CD checks in GitHub Actions.
+- Use Docker for local development and help troubleshoot data import issues (CSV/JSON).
+- Collaborate with the team using Git and Jira to track tickets and code reviews.
+
+Requirements:
+- Bachelor's degree in Computer Science, Software Engineering, or related field.
+- Familiarity with Python, SQL, PostgreSQL, REST APIs, and Git.
+- Exposure to Docker, pytest, Postman, or AWS is a plus.
+- Own transport is an advantage for occasional client or warehouse visits in Klang Valley.

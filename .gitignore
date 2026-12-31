@@ -1,0 +1,28 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private generated outputs & personal data
+output/
+workspace/
+*.docx
+*.pdf
+local_profile.json
+local_jd.txt
+
+# Allow tracked synthetic example outputs under examples/output/
+!examples/output/
+!examples/output/**
+!examples/output/**/*.docx
+!examples/output/**/*.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

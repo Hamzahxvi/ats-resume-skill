@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/ats-resume-skill/schemas/resume_profile.schema.json",
+  "title": "ATS Fresh-Grad 1-Page Resume Profile",
+  "description": "Strict schema for fresh-graduate and junior ATS-friendly 1-page resumes. Supports optional PROJECTS with technical skills, fixed TECHNICAL SKILLS ordering, and enforces absence of forbidden terms (CGPA/GPA/PNGK, scholarship/biasiswa, Kolej Matrikulasi/Matriculation/SPM).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "header",
+    "summary",
+    "work_experience",
+    "technical_skills",
+    "education"
+  ],
+  "$defs": {
+    "cleanText": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "\\b([Cc][Gg][Pp][Aa]|[Gg][Pp][Aa]|[Pp][Nn][Gg][Kk]|[Ss][Cc][Hh][Oo][Ll][Aa][Rr][Ss][Hh][Ii][Pp]|[Bb][Ii][Aa][Ss][Ii][Ss][Ww][Aa]|[Kk][Oo][Ll][Ee][Jj]\\s+[Mm][Aa][Tt][Rr][Ii][Kk][Uu][Ll][Aa][Ss][Ii]|[Mm][Aa][Tt][Rr][Ii][Cc][Uu][Ll][Aa][Tt][Ii][Oo][Nn]|[Ss][Pp][Mm])\\b"
+      }
+    },
+    "yearMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "endDate": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])|Present)$"
+    }
+  },
+  "properties": {
+    "header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "target_title", "location", "phone", "email"],
+      "properties": {
+        "name": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+        "target_title": { "$ref": "#/$defs/cleanText", "maxLength": 100 },
+        "location": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 100 },
+        "linkedin": { "type": "string", "maxLength": 120 },
+        "github": { "type": "string", "maxLength": 120 },
+        "portfolio": { "type": "string", "maxLength": 120 },
+        "transport": {
+          "$ref": "#/$defs/cleanText",
+          "description": "Optional practical logistics line, e.g. 'Own Transport (Car, Licence D)'.",
+          "maxLength": 80
+        },
+        "photo_path": {
+          "type": "string",
+          "description": "Optional local image path. Ignored unless --include-photo is explicitly passed.",
+          "maxLength": 260
+        }
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/cleanText",
+      "description": "2 concise, grounded sentences tailored to the target role. No bombastic claims.",
+      "minLength": 40,
+      "maxLength": 420
+    },
+    "open_roles": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "Optional list of target/open roles mentioned in the cover letter (e.g., AI Engineer, Developer, System Analyst).",
+      "items": { "$ref": "#/$defs/cleanText", "maxLength": 80 }
+    },
+    "job_source": {
+      "$ref": "#/$defs/cleanText",
+      "description": "Optional default job posting source for cover letter (e.g., LinkedIn, JobStreet, MYFutureJobs, company website).",
+      "maxLength": 80
+    },
+    "job_posted_date": {
+      "$ref": "#/$defs/cleanText",
+      "description": "Optional job advertisement date for cover letter (e.g., 15 December 2026).",
+      "maxLength": 40
+    },
+    "work_experience": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "company",
+          "location",
+          "start_date",
+          "end_date",
+          "employment_type",
+          "bullets"
+        ],
+        "properties": {
+          "title": { "$ref": "#/$defs/cleanText", "maxLength": 100 },
+          "company": { "$ref": "#/$defs/cleanText", "maxLength": 100 },
+          "location": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+          "start_date": { "$ref": "#/$defs/yearMonth" },
+          "end_date": { "$ref": "#/$defs/endDate" },
+          "employment_type": {
+            "type": "string",
+            "enum": [
+              "Internship",
+              "Contract",
+              "Part-Time",
+              "Full-Time",
+              "Freelance",
+              "Attachment",
+              "Apprenticeship"
+            ],
+            "description": "Used to auto-generate the short-tenure transparency bracket when duration < 18 months."
+          },
+          "duration_months": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240,
+            "description": "Optional explicit duration in months (useful when start/end dates are inclusive)."
+          },
+          "bullets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/$defs/cleanText",
+              "maxLength": 220
+            }
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Optional relevant projects with explicit technical stack/skills, prioritized by JD match to fit on 1 page.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "bullets"],
+        "anyOf": [
+          { "required": ["technologies"] },
+          { "required": ["tech_stack"] }
+        ],
+        "properties": {
+          "name": { "$ref": "#/$defs/cleanText", "maxLength": 100 },
+          "role": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+          "technologies": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": { "$ref": "#/$defs/cleanText", "maxLength": 40 }
+          },
+          "tech_stack": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": { "$ref": "#/$defs/cleanText", "maxLength": 40 }
+          },
+          "bullets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/cleanText",
+              "maxLength": 220
+            }
+          },
+          "url": { "type": "string", "maxLength": 120 }
+        }
+      }
+    },
+    "technical_skills": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "description": "Rendered in fixed order: Languages -> Backend (or Backends) -> APIs -> Database -> Data -> Tools -> Cloud.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "items"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "Languages",
+              "Backend",
+              "Backends",
+              "APIs",
+              "Database",
+              "Data",
+              "Tools",
+              "Cloud"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 20,
+            "items": { "$ref": "#/$defs/cleanText", "maxLength": 50 }
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "$ref": "#/$defs/cleanText", "maxLength": 120 },
+          "issuer": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+          "date": { "$ref": "#/$defs/cleanText", "maxLength": 30 }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "description": "Degree-level education only. No CGPA/GPA/PNGK, no scholarship, no Kolej Matrikulasi/Matriculation/SPM.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["degree", "institution", "graduation_date"],
+        "properties": {
+          "degree": { "$ref": "#/$defs/cleanText", "maxLength": 120 },
+          "institution": { "$ref": "#/$defs/cleanText", "maxLength": 120 },
+          "location": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+          "graduation_date": { "$ref": "#/$defs/cleanText", "maxLength": 40 },
+          "relevant_coursework": {
+            "type": "array",
+            "maxItems": 8,
+            "items": { "$ref": "#/$defs/cleanText", "maxLength": 60 }
+          }
+        }
+      }
+    },
+    "references": {
+      "description": "Optional. Omitted completely when empty or 'Available upon request'; rendered only when named referees are provided.",
+      "oneOf": [
+        { "type": "string", "maxLength": 120 },
+        {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "title", "company", "contact"],
+            "properties": {
+              "name": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+              "title": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+              "company": { "$ref": "#/$defs/cleanText", "maxLength": 80 },
+              "contact": { "$ref": "#/$defs/cleanText", "maxLength": 100 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

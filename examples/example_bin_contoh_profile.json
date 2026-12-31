@@ -1,0 +1,112 @@
+{
+  "header": {
+    "name": "example bin contoh",
+    "target_title": "Junior Backend Engineer",
+    "location": "Shah Alam, Selangor",
+    "phone": "+60 12-345 6789",
+    "email": "example.contoh@example.com",
+    "linkedin": "linkedin.com/in/example-bin-contoh",
+    "github": "github.com/example-bin-contoh",
+    "transport": "Own Transport (Car, Licence D)"
+  },
+  "summary": "Computer Science graduate with hands-on internship experience building Python REST APIs, writing PostgreSQL queries, and maintaining automated pytest suites. Looking to join a collaborative engineering team as a Junior Backend Engineer to support reliable web services and internal data workflows.",
+  "open_roles": [
+    "Junior Backend Engineer",
+    "Software Developer",
+    "System Analyst"
+  ],
+  "job_source": "JobStreet",
+  "job_posted_date": "15 December 2026",
+  "work_experience": [
+    {
+      "title": "Software Engineering Intern",
+      "company": "Contoh Tech Sdn. Bhd.",
+      "location": "Petaling Jaya, Selangor",
+      "start_date": "2026-09",
+      "end_date": "2027-01",
+      "employment_type": "Internship",
+      "duration_months": 4,
+      "bullets": [
+        "Built and maintained 6 FastAPI endpoints in Python for an internal order-tracking portal used by 25 operations staff.",
+        "Optimized PostgreSQL reporting queries with targeted indexing, reducing weekly export runtime from 18 seconds to 4 seconds.",
+        "Wrote 40+ unit and integration tests using pytest and GitHub Actions to catch schema regressions before pull request merges.",
+        "Containerized the local development environment with Docker Compose and documented setup steps for new interns."
+      ]
+    },
+    {
+      "title": "IT Support & Data Assistant",
+      "company": "Klang Valley Logistics Sdn. Bhd.",
+      "location": "Shah Alam, Selangor",
+      "start_date": "2025-06",
+      "end_date": "2025-08",
+      "employment_type": "Contract",
+      "duration_months": 3,
+      "bullets": [
+        "Automated daily shipment reconciliation spreadsheets using Python and pandas, cutting manual data entry by roughly 5 hours per week.",
+        "Cleaned and reconciled SQL inventory records across 3 warehouse branches to resolve duplicate SKU entries."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Warehouse Billing & Dispatch API",
+      "role": "Final Year Project",
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "Docker", "pytest"],
+      "bullets": [
+        "Designed a REST API for invoice generation, shipment status tracking, and CSV/JSON batch imports with Pydantic validation.",
+        "Added automated pytest integration tests and GitHub Actions checks covering billing totals and database migrations."
+      ]
+    }
+  ],
+  "technical_skills": [
+    {
+      "category": "Languages",
+      "items": ["Python", "SQL", "JavaScript", "Bash"]
+    },
+    {
+      "category": "Backend",
+      "items": ["FastAPI", "Flask", "Pydantic"]
+    },
+    {
+      "category": "APIs",
+      "items": ["REST APIs", "JSON Schema", "Postman"]
+    },
+    {
+      "category": "Database",
+      "items": ["PostgreSQL", "SQLite"]
+    },
+    {
+      "category": "Data",
+      "items": ["pandas", "CSV/JSON ETL Scripting"]
+    },
+    {
+      "category": "Tools",
+      "items": ["Git", "GitHub Actions", "Docker", "pytest", "Linux", "Jira"]
+    },
+    {
+      "category": "Cloud",
+      "items": ["AWS (EC2, S3, RDS basics)"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services",
+      "date": "2026"
+    },
+    {
+      "name": "Postman API Fundamentals Student Expert",
+      "issuer": "Postman",
+      "date": "2025"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Computer Science (Hons) in Software Engineering",
+      "institution": "Universiti Teknologi MARA (UiTM)",
+      "location": "Shah Alam, Selangor",
+      "graduation_date": "Expected February 2027"
+    }
+  ],
+  "references": "Available upon request"
+}
