@@ -1,5 +1,9 @@
 # ats-resume-skill
 
+![Unlimited Job Applications](assets/unlimited_job_applications.jpg)
+
+*"I am the bone of my resume..." — generate 1-page ATS CVs, formal cover letters, and application emails in one run.*
+
 Clean, automated, ATS-friendly **1-page Resume/CV, Cover Letter & Application Email generator** tailored specifically for **fresh graduates and junior candidates**.
 
 Outputs a complete, per-job application bundle in `output/<Role_Specific>/` with strict schema validation, JD-driven keyword tailoring, and automated QA gates across all three deliverables.
